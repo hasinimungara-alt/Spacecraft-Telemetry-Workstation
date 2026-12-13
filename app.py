@@ -8,7 +8,7 @@ from ai_director import diagnose_anomalies
 from visualizer import plot_telemetry
 st.title("Spacecraft Telemetry Anomaly Detection and Diagnosis")
 api_key = st.sidebar.text_input("Gemini API Key", type="password")
-dataset_choice = st.sidebar,selectbox("Pick a dataset",["NASA SMAP Channel P-1 (120 Readings)","Fault Stress-Test Demo(10 Rows)"])
+dataset_choice = st.sidebar.selectbox("Pick a dataset",["NASA SMAP Channel P-1 (120 Readings)","Fault Stress-Test Demo(10 Rows)"])
 uploaded_file = st.file_uploader("Upload Telemetry CSV", type=["csv"])
 max_temp = st.sidebar.slider("Max Temp (C)", 30.0, 90.0, 60.0)
 min_volts = st.sidebar.slider("Min Volts (V)", 15.0, 28.0, 24.0)
