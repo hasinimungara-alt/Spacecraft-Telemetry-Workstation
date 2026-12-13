@@ -15,8 +15,8 @@ min_volts = st.sidebar.slider("Min Volts (V)", 15.0, 28.0, 24.0)
 if uploaded_file is not None:
   Path("temp_upload.csv").write_bytes(uploaded_file.getvalue())
   packets = load_telemetry("temp_upload.csv")
-elif ( dataset_choice == "NASA SMAP Channel P-1 (120 Readings)"):
-  Path(__file__).parent/"data"/"nasa_smap_telemetry.csv"
+elif  dataset_choice == "NASA SMAP Channel P-1 (120 Readings)":
+  packets = load_telemetry(Path(__file__).parent / "data" / "nasa_smap_telemetry.csv")
 else:
   packets = load_telemetry(Path(__file__).parent / "data" / "sample_telemetry.csv")
 manual_file = Path(__file__).parent / "data" / "spacecraft_manual.txt"
