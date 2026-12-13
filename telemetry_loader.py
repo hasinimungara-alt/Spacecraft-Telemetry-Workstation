@@ -13,11 +13,12 @@ def load_telemetry(file_path):
        volts_raw = clean_row.get("volts") or clean_row.get("voltage") or "28.0"
        current_raw = clean_row.get("current") or clean_row.get("amperage") or "4.2"
        if temp_raw is None or temp_raw == "":
-          clean_row.values()
-          try:
+             vals = list(clean_row.values())
+             temp_raw = vals[0] if vals else "-999.0"
+         try:
            telemetry_data.append({"time": time_val, "temp": float(temp_raw), "volts": float(volts_raw), "current": float(current_raw)})
-          except ValueError:
-           continue        
+         except (ValueError, TypeError):
+           continue       
    return telemetry_data
   except FileNotFoundError:
     print(f"Error: The file {file_path} was not found.")
