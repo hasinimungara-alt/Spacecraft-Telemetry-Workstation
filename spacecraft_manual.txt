@@ -1,5 +1,0 @@
-ISRO LEO SATELLITE SUBSYSTEM OPERATING MANUAL (REV 4.2)
-1. BATTERY THERMAL SYSTEM: Nominal range 15.0°C to 45.0°C. Warning above 50.0°C. Critical thermal runaway risk above 60.0°C. Action: Shed non-essential payload heaters and verify radiator louver opening.
-2. MAIN POWER BUS VOLTAGE: Nominal range 26.5V to 28.8V. Under-voltage fault below 24.0V indicates solar array shading or battery cell degradation. Action: Switch to secondary bus and disable high-draw transmitters.
-3. SENSOR TELEMETRY INTEGRITY: Value -999.0 indicates a hardware thermistor or ADC channel dropout. Action: Switch telemetry polling to redundant Sensor Channel B.
-4. COMBINED THERMAL + UNDER-VOLTAGE FAULT: Simultaneous high temperature (>60°C) and low bus voltage (<24V) indicates an active battery short-circuit or charging regulator failure. Action: Immediately isolate Battery Bank A.
