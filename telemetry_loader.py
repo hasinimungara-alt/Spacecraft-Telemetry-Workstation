@@ -15,10 +15,10 @@ def load_telemetry(file_path):
        if temp_raw is None or temp_raw == "":
              vals = list(clean_row.values())
              temp_raw = vals[0] if vals else "-999.0"
-        try:
-          telemetry_data.append({"time": time_val, "temp": float(temp_raw), "volts": float(volts_raw), "current": float(current_raw)})
-        except (ValueError, TypeError):
-          continue       
+       try:
+         telemetry_data.append({"time": time_val, "temp": float(temp_raw), "volts": float(volts_raw), "current": float(current_raw)})
+       except (ValueError, TypeError):
+         continue       
    return telemetry_data
   except FileNotFoundError:
     print(f"Error: The file {file_path} was not found.")
