@@ -17,7 +17,7 @@ def load_telemetry(file_path):
         try:
           telemetry_data.append({"time": time_val, "temp": float(temp_raw), "volts": float(volts_raw), "current": float(current_raw)})
         except ValueError:
-         continue        
+          continue        
     return telemetry_data
   except FileNotFoundError:
     print(f"Error: The file {file_path} was not found.")
