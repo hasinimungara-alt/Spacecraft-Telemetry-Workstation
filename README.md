@@ -1,10 +1,8 @@
 # 🛰️ Spacecraft Telemetry Workstation
-### An AI-Assisted Mission Control & Spacecraft Anomaly Diagnosis System
-
+### A learning project: spacecraft telemetry anomaly detection with AI-generated explanations
 A spacecraft telemetry monitoring and anomaly detection workstation built with Python, Streamlit, Matplotlib, and Google's Gemini API.
 
-Spacecraft Telemetry Workstation processes telemetry readings, identifies potentially abnormal operating conditions, visualizes sensor behaviour, and uses an AI-powered Flight Director to generate diagnostic reports based on spacecraft documentation.
-
+Spacecraft Telemetry Workstation processes telemetry readings, identifies potentially abnormal operating conditions, visualizes sensor behaviour, and uses an AI "Flight Director" (a Gemini-based assistant) to generate explanations of detected anomalies, using a reference manual as context.
 The project brings together data processing, rule-based anomaly detection, telemetry visualization, and generative AI in an interactive mission-control-style interface.
 
 ---
@@ -17,7 +15,7 @@ This project simulates part of that monitoring workflow through an interactive w
 
 Users can load spacecraft telemetry datasets, configure operating thresholds, inspect telemetry graphs, identify anomalies, and request AI-assisted diagnostics.
 
-The system also incorporates a spacecraft reference manual to provide additional context during AI-generated diagnoses.
+The system also uses a fictional spacecraft reference manual, written for this demo, to give the AI context.
 
 ## ✨ Key Features
 
@@ -25,8 +23,8 @@ The system also incorporates a spacecraft reference manual to provide additional
 - Loads spacecraft telemetry from CSV files.
 - Supports built-in telemetry datasets.
 - Allows users to upload custom CSV telemetry files.
-- Extracts and processes temperature, voltage, current, and timestamp readings.
-- Handles missing or invalid sensor values.
+- Loads temperature, voltage, current, and timestamp columns. (Current is loaded but not currently used in anomaly detection.)
+- Flags invalid temperature readings as sensor failures. Other columns are not yet validated.
 
 ### 2. Rule-Based Anomaly Detection
 
@@ -60,12 +58,12 @@ When anomalies are detected, the AI Flight Director:
 - Analyses the identified telemetry anomalies.
 - Considers the spacecraft reference manual.
 - Attempts to identify relevant manual rules.
-- Generates diagnostic explanations.
-- Suggests potential recovery actions.
+- Generates explanations of likely causes (hypotheses, not verified diagnoses).
+- Suggests possible recovery actions. These are model-generated and have not been validated.
 
 The AI diagnostic module is designed to make telemetry analysis more interpretable by translating detected anomalies into understandable technical reports.
 
-### 5. Interactive Mission Control Interface
+### 5. Interactive Dashboard Interface
 
 The Streamlit interface allows users to:
 - Select between available telemetry datasets.
@@ -230,20 +228,19 @@ The anomaly detection and visualization functionality can operate independently 
 **Security note:** Never commit API keys, credentials, or other sensitive information to the GitHub repository.
 
 ---
-
 ## 📊 Available Datasets
 
-The workstation currently provides two built-in dataset options:
+**1. SMAP Channel P-1 (built-in)**
 
-**1. NASA SMAP Channel P-1**
-
-A telemetry dataset containing 120 readings, available as a built-in monitoring option.
+[Pick ONE:]
+[A] 120 readings from channel P-1 of the public NASA SMAP anomaly dataset. The original values are anonymised and normalised, so the temperature/voltage columns here are a demonstration mapping and do not represent real sensor units.
+[B] A synthetic dataset of 120 readings, inspired by the structure of SMAP channel P-1. It is not real spacecraft data.
 
 **2. Fault Stress-Test Demo**
 
-A smaller 10-row dataset designed to demonstrate anomaly detection under different telemetry conditions.
+A synthetic 10-row dataset I wrote to demonstrate each anomaly rule. It is not real spacecraft data.
 
-Users can also upload their own CSV telemetry datasets through the application.
+Users can also upload their own CSV files (expected columns: [timestamp, temperature, voltage, current]).
 
 ---
 
@@ -261,16 +258,13 @@ This project explores the intersection of:
 The broader objective is to explore how conventional telemetry monitoring systems can be complemented by AI-assisted diagnostic capabilities.
 
 ---
+## 🔍 Limitations
 
-## ⚠️ Disclaimer
-
-This project is an educational and experimental software system.
-
-It is not connected to an operational spacecraft, does not provide real-time mission monitoring, and should not be used to make actual spacecraft control or safety decisions.
-
-AI-generated diagnostic reports are informational and require independent verification.
-
----
+- Anomaly detection uses simple threshold rules and has not been evaluated against labelled anomalies.
+- The AI explanations have not been checked for accuracy and can be wrong.
+- Built-in datasets are small, and one is synthetic.
+- Current readings are loaded but not used for detection.
+- The app is not connected to any live telemetry source.
 
 ## 👩‍💻 Author
 
